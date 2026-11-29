@@ -17,7 +17,7 @@
 
     <header class="nav" id="nav">
         <a href="#topo" class="logo"><span class="logo-mark">DV</span><span class="logo-text">diego<span class="accent">.vaz</span></span></a>
-        <button class="menu-btn" id="menuBtn" aria-label="Abrir menu"><span></span><span></span></button>
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
         <nav class="nav-links" id="navLinks">
             <a href="#sobre">Sobre</a>
             <a href="#experiencia">Experiência</a>
@@ -27,6 +27,7 @@
             <a href="#contato" class="nav-cta">Contato</a>
         </nav>
     </header>
+    <div class="nav-overlay" id="navOverlay"></div>
 
     <!-- HERO -->
     <section class="hero" id="topo">
@@ -73,7 +74,6 @@
                         conhecimento de mercado com engenharia para apoiar decisões de investimento — de
                         relatórios automatizados a uma calculadora de precificação de renda fixa.
                     </p>
-                    <p class="quote mono">"Bons dados não substituem bom julgamento — mas tornam ele muito mais rápido."</p>
                 </div>
                 <div class="stats reveal">
                     <div class="stat card">

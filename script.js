@@ -29,14 +29,20 @@ $$("section[id]").forEach((s) => sectionObserver.observe(s));
 
 const menuBtn = $("#menuBtn");
 const navLinks = $("#navLinks");
-menuBtn.addEventListener("click", () => {
-    menuBtn.classList.toggle("open");
-    navLinks.classList.toggle("open");
-});
-links.forEach((a) => a.addEventListener("click", () => {
-    menuBtn.classList.remove("open");
-    navLinks.classList.remove("open");
-}));
+const navOverlay = $("#navOverlay");
+function setMenu(open) {
+    menuBtn.classList.toggle("open", open);
+    navLinks.classList.toggle("open", open);
+    navOverlay.classList.toggle("open", open);
+    document.body.classList.toggle("menu-open", open);
+    menuBtn.setAttribute("aria-expanded", open);
+    menuBtn.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+}
+menuBtn.addEventListener("click", () => setMenu(!navLinks.classList.contains("open")));
+navOverlay.addEventListener("click", () => setMenu(false));
+links.forEach((a) => a.addEventListener("click", () => setMenu(false)));
+document.addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
+window.addEventListener("resize", () => innerWidth > 720 && setMenu(false));
 
 // ===== Efeito de digitação =====
 const roles = [
