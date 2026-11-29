@@ -105,6 +105,7 @@ a { color: inherit; text-decoration: none; }
 .hero {
     position: relative;
     min-height: 100vh;
+    min-height: 100svh; /* altura visível real no celular, descontando a barra do navegador */
     display: flex; align-items: center;
     padding: 120px 6vw 80px;
     overflow: hidden;
@@ -358,6 +359,7 @@ input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border: 0; bord
     body.menu-open { overflow: hidden; }
     .skills-grid, .edu-grid, .soon-grid { grid-template-columns: 1fr; }
     .results strong { font-size: 15px; }
+    .scroll-hint { bottom: max(20px, env(safe-area-inset-bottom)); }
     .section { padding-top: 90px; }
 }
 
