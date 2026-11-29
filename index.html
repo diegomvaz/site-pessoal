@@ -4,16 +4,316 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Portfólio</title>
+    <title>Diego Vaz · Dados & Mercado Financeiro</title>
+    <meta name="description" content="Diego Vaz — Coordenador de Dados, economista e desenvolvedor. 13 anos de experiência no mercado financeiro.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <main class="container">
-        <h1>Olá, mundo! 👋</h1>
-        <h2>Bem-vindo ao meu portfólio pessoal.</h2>
-        <p>Em breve, meus projetos estarão aqui!</p>
+    <div class="progress" id="progress"></div>
+
+    <header class="nav" id="nav">
+        <a href="#topo" class="logo"><span class="logo-mark">DV</span><span class="logo-text">diego<span class="accent">.vaz</span></span></a>
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menu"><span></span><span></span></button>
+        <nav class="nav-links" id="navLinks">
+            <a href="#sobre">Sobre</a>
+            <a href="#experiencia">Experiência</a>
+            <a href="#competencias">Competências</a>
+            <a href="#projetos">Projetos</a>
+            <a href="#formacao">Formação</a>
+            <a href="#contato" class="nav-cta">Contato</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="topo">
+        <canvas id="heroChart" aria-hidden="true"></canvas>
+        <div class="hero-content">
+            <p class="eyebrow mono"><span class="dot-live"></span> Rio de Janeiro · disponível para conversar</p>
+            <h1>Diego <span class="grad">Vaz</span></h1>
+            <p class="hero-role mono">&gt; <span id="typed"></span><span class="caret">▍</span></p>
+            <p class="hero-sub">
+                Economista e desenvolvedor. Transformo dados em decisões de investimento há
+                <strong>13 anos</strong> no mercado financeiro — de análise de fundos e risco a
+                automação, BI e ferramentas de precificação.
+            </p>
+            <div class="hero-actions">
+                <a href="#projetos" class="btn btn-primary">Ver projetos</a>
+                <a href="#contato" class="btn btn-ghost">Fale comigo</a>
+            </div>
+        </div>
+        <a href="#sobre" class="scroll-hint" aria-label="Rolar para baixo"><span></span></a>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker" aria-hidden="true">
+        <div class="ticker-track" id="tickerTrack"></div>
+    </div>
+
+    <main>
+        <!-- SOBRE -->
+        <section class="section" id="sobre">
+            <div class="section-head reveal">
+                <span class="section-num mono">01</span>
+                <h2>Sobre mim</h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-text reveal">
+                    <p>
+                        Sou <strong>economista pela UERJ</strong> e <strong>programador pela UFF</strong>.
+                        Minha carreira começou analisando fundos de investimento e risco de mercado, e foi
+                        naturalmente migrando para o lado técnico: bancos de dados, automação, ciência de dados
+                        e desenvolvimento de software.
+                    </p>
+                    <p>
+                        Hoje coordeno a área de dados na <strong>Icatu Vanguarda</strong>, onde combino
+                        conhecimento de mercado com engenharia para apoiar decisões de investimento — de
+                        relatórios automatizados a uma calculadora de precificação de renda fixa.
+                    </p>
+                    <p class="quote mono">"Bons dados não substituem bom julgamento — mas tornam ele muito mais rápido."</p>
+                </div>
+                <div class="stats reveal">
+                    <div class="stat card">
+                        <span class="stat-num" data-count="13">0</span><span class="stat-plus">+</span>
+                        <span class="stat-label">anos no mercado financeiro</span>
+                    </div>
+                    <div class="stat card">
+                        <span class="stat-num" data-count="4">0</span>
+                        <span class="stat-label">instituições financeiras</span>
+                    </div>
+                    <div class="stat card">
+                        <span class="stat-num" data-count="5">0</span>
+                        <span class="stat-label">formações acadêmicas</span>
+                    </div>
+                    <div class="stat card">
+                        <span class="stat-num" data-count="2">0</span>
+                        <span class="stat-label">mundos: economia & código</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIÊNCIA -->
+        <section class="section" id="experiencia">
+            <div class="section-head reveal">
+                <span class="section-num mono">02</span>
+                <h2>Experiência</h2>
+            </div>
+
+            <div class="timeline">
+                <article class="tl-item reveal">
+                    <div class="tl-dot"></div>
+                    <div class="tl-card card">
+                        <div class="tl-top">
+                            <div>
+                                <h3>Coordenador de Dados</h3>
+                                <p class="tl-company">Icatu Vanguarda</p>
+                            </div>
+                            <span class="tl-date mono">jul 2022 — atual</span>
+                        </div>
+                        <ul>
+                            <li>Gestão de banco de dados para análises, estudos de caso e apresentações</li>
+                            <li>Automatização de relatórios e processos internos</li>
+                            <li>Estudos e acompanhamento de mercado</li>
+                            <li>Análise de dados para suporte às decisões de investimento</li>
+                            <li>Desenvolvimento de calculadora para precificação de ativos de renda fixa</li>
+                        </ul>
+                        <div class="tags"><span>SQL</span><span>Automação</span><span>Renda Fixa</span><span>Python</span></div>
+                    </div>
+                </article>
+
+                <article class="tl-item reveal">
+                    <div class="tl-dot"></div>
+                    <div class="tl-card card">
+                        <div class="tl-top">
+                            <div>
+                                <h3>Risk Analyst</h3>
+                                <p class="tl-company">CloudWalk, Inc.</p>
+                            </div>
+                            <span class="tl-date mono">fev 2022 — jul 2022</span>
+                        </div>
+                        <ul>
+                            <li>Criação e operação do fluxo de monitoramento com foco em KPIs, automação e satisfação do cliente</li>
+                            <li>Implementação de novos controles e regras de negócio com time de analistas e engenheiros</li>
+                            <li>Uso diário de BigQuery, Google Colab, Metabase e Google Data Studio</li>
+                        </ul>
+                        <div class="tags"><span>BigQuery</span><span>Metabase</span><span>KPIs</span><span>Colab</span></div>
+                    </div>
+                </article>
+
+                <article class="tl-item reveal">
+                    <div class="tl-dot"></div>
+                    <div class="tl-card card">
+                        <div class="tl-top">
+                            <div>
+                                <h3>Analista de Negócios e Relacionamento — Selic</h3>
+                                <p class="tl-company">ANBIMA</p>
+                            </div>
+                            <span class="tl-date mono">mar 2021 — fev 2022</span>
+                        </div>
+                        <ul>
+                            <li>Administração do Selic (abertura, fechamento e comandos) e monitoramento de operações</li>
+                            <li>Cadastro de índices e títulos; testes de homologação de sistemas</li>
+                            <li>Gestão e solução de incidentes; implantação de novos projetos</li>
+                            <li>Relatórios diários, mensais e anuais com VBA e MicroStrategy</li>
+                        </ul>
+                        <div class="tags"><span>Selic</span><span>VBA</span><span>MicroStrategy</span><span>Títulos Públicos</span></div>
+                    </div>
+                </article>
+
+                <article class="tl-item reveal">
+                    <div class="tl-dot"></div>
+                    <div class="tl-card card">
+                        <div class="tl-top">
+                            <div>
+                                <h3>Analista de Investimentos</h3>
+                                <p class="tl-company">Prevhab</p>
+                            </div>
+                            <span class="tl-date mono">abr 2012 — mar 2021</span>
+                        </div>
+                        <ul>
+                            <li>Análise e seleção de fundos: indicadores quantitativos e qualitativos, carteiras e estratégias</li>
+                            <li>Acompanhamento de desempenho e contato com gestores (Economática, Quantum)</li>
+                            <li>Controle de risco de mercado com metodologia VaR; relatórios em VBA e Power BI</li>
+                            <li>Controle contábil e enquadramento legal (Resolução CMN 4.661)</li>
+                        </ul>
+                        <div class="tags"><span>VaR</span><span>Fundos</span><span>Power BI</span><span>Economática</span></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- COMPETÊNCIAS -->
+        <section class="section" id="competencias">
+            <div class="section-head reveal">
+                <span class="section-num mono">03</span>
+                <h2>Competências</h2>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-card card reveal">
+                    <div class="skill-icon">◆</div>
+                    <h3>Dados & BI</h3>
+                    <p>Modelagem, consultas e visualização para quem decide.</p>
+                    <div class="chips"><span>SQL</span><span>BigQuery</span><span>Metabase</span><span>Power BI</span><span>MicroStrategy</span><span>Data Studio</span></div>
+                </div>
+                <div class="skill-card card reveal">
+                    <div class="skill-icon">▲</div>
+                    <h3>Mercado Financeiro</h3>
+                    <p>Renda fixa, fundos, risco e infraestrutura de mercado.</p>
+                    <div class="chips"><span>Precificação</span><span>VaR</span><span>Análise de Fundos</span><span>Selic</span><span>Economática</span><span>Quantum</span></div>
+                </div>
+                <div class="skill-card card reveal">
+                    <div class="skill-icon">{ }</div>
+                    <h3>Desenvolvimento</h3>
+                    <p>Do script de automação à aplicação full stack.</p>
+                    <div class="chips"><span>JavaScript</span><span>React.js</span><span>Python</span><span>VBA</span><span>Git & GitHub</span><span>Docker</span></div>
+                </div>
+                <div class="skill-card card reveal">
+                    <div class="skill-icon">∑</div>
+                    <h3>Ciência de Dados</h3>
+                    <p>Estatística e análise aplicadas a problemas reais.</p>
+                    <div class="chips"><span>Google Colab</span><span>Pandas</span><span>Estatística</span><span>KPIs</span><span>Automação</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJETOS -->
+        <section class="section" id="projetos">
+            <div class="section-head reveal">
+                <span class="section-num mono">04</span>
+                <h2>Projetos</h2>
+            </div>
+
+            <article class="project card reveal">
+                <div class="project-info">
+                    <span class="badge mono">Projeto ilustrativo</span>
+                    <h3>RendaFixa Lab</h3>
+                    <p>
+                        Uma calculadora interativa de precificação de títulos prefixados com cupom. Mova os
+                        controles e veja em tempo real o <strong>preço unitário (PU)</strong>, a
+                        <strong>duration</strong> e a curva preço × taxa — mostrando visualmente a convexidade
+                        do título.
+                    </p>
+                    <ul class="project-features">
+                        <li>Cálculo de PU, duration de Macaulay e duration modificada</li>
+                        <li>Gráfico preço × taxa renderizado em canvas</li>
+                        <li>Sem dependências — JavaScript puro</li>
+                    </ul>
+                    <div class="tags"><span>JavaScript</span><span>Canvas</span><span>Renda Fixa</span></div>
+                </div>
+
+                <div class="project-demo">
+                    <div class="demo-window">
+                        <div class="demo-bar"><i></i><i></i><i></i><span class="mono">rendafixa-lab</span></div>
+                        <div class="demo-body">
+                            <div class="controls">
+                                <label>Taxa (a.a.) <output class="mono" id="oYield">12,00%</output>
+                                    <input type="range" id="iYield" min="1" max="25" step="0.25" value="12">
+                                </label>
+                                <label>Cupom (a.a.) <output class="mono" id="oCoupon">10,00%</output>
+                                    <input type="range" id="iCoupon" min="0" max="20" step="0.5" value="10">
+                                </label>
+                                <label>Prazo <output class="mono" id="oYears">5 anos</output>
+                                    <input type="range" id="iYears" min="1" max="30" step="1" value="5">
+                                </label>
+                            </div>
+                            <div class="results">
+                                <div><span>PU</span><strong class="mono" id="rPU">—</strong></div>
+                                <div><span>Duration Mac.</span><strong class="mono" id="rMac">—</strong></div>
+                                <div><span>Duration Mod.</span><strong class="mono" id="rMod">—</strong></div>
+                            </div>
+                            <canvas id="bondChart" height="200"></canvas>
+                            <p class="demo-note">Valor de face 1.000 · cupom anual · base anual. Fins demonstrativos.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <div class="soon-grid">
+                <div class="soon card reveal"><span class="mono">// em breve</span><p>Dashboard de acompanhamento de fundos</p></div>
+                <div class="soon card reveal"><span class="mono">// em breve</span><p>Monitor de risco com VaR histórico</p></div>
+                <div class="soon card reveal"><span class="mono">// em breve</span><p>Pipeline de automação de relatórios</p></div>
+            </div>
+        </section>
+
+        <!-- FORMAÇÃO -->
+        <section class="section" id="formacao">
+            <div class="section-head reveal">
+                <span class="section-num mono">05</span>
+                <h2>Formação</h2>
+            </div>
+            <div class="edu-grid">
+                <div class="edu card reveal"><span class="edu-year mono">2024 — 2025</span><h3>Pós-Graduação em Engenharia de Software</h3><p>PUC-Rio</p></div>
+                <div class="edu card reveal"><span class="edu-year mono">2023</span><h3>MIT em Desenvolvimento Full Stack</h3><p>Instituto Infnet</p></div>
+                <div class="edu card reveal"><span class="edu-year mono">2021 — 2023</span><h3>MBA em Ciência de Dados</h3><p>Universidade Federal Fluminense</p></div>
+                <div class="edu card reveal"><span class="edu-year mono">2018 — 2021</span><h3>Sistemas de Computação</h3><p>Universidade Federal Fluminense</p></div>
+                <div class="edu card reveal"><span class="edu-year mono">2007 — 2011</span><h3>Bacharelado em Economia</h3><p>UERJ</p></div>
+                <div class="edu card reveal cert"><span class="edu-year mono">certificações</span><h3>SQL para Análise de Dados</h3><h3>Git & GitHub — The Practical Guide</h3></div>
+            </div>
+        </section>
+
+        <!-- CONTATO -->
+        <section class="section contact" id="contato">
+            <div class="contact-box card reveal">
+                <span class="section-num mono">06</span>
+                <h2>Vamos conversar?</h2>
+                <p>Aberto a projetos, trocas sobre dados e mercado financeiro, ou só um bom café.</p>
+                <div class="contact-actions">
+                    <a class="btn btn-primary" href="mailto:martins13@hotmail.com">martins13@hotmail.com</a>
+                    <a class="btn btn-ghost" href="https://www.linkedin.com/in/diegomartinsvaz" target="_blank" rel="noopener">LinkedIn ↗</a>
+                </div>
+            </div>
+        </section>
     </main>
+
+    <footer class="footer mono">
+        <span>© <span id="year"></span> Diego Vaz</span>
+        <span>feito com HTML, CSS & JS puro</span>
+    </footer>
 
     <script src="script.js"></script>
 </body>
