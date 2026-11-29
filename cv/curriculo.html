@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Diego Vaz — Currículo</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+    @page { size: A4; margin: 0; }
+    :root {
+        --ink: #0f172a;
+        --text: #334155;
+        --muted: #64748b;
+        --line: #e2e8f0;
+        --dark: #0a0e17;
+        --accent: #12b38a;
+        --accent-2: #3b82f6;
+        --mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { background: #fff; }
+    body {
+        font-family: "Inter", system-ui, sans-serif;
+        color: var(--text);
+        font-size: 8.6pt;
+        line-height: 1.4;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    .page {
+        width: 210mm; height: 297mm;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        overflow: hidden;
+    }
+
+    /* Cabeçalho */
+    header {
+        background: var(--dark);
+        color: #e6e9ef;
+        padding: 10mm 14mm 8mm;
+        position: relative;
+        overflow: hidden;
+    }
+    header::before {
+        content: ""; position: absolute; inset: 0;
+        background-image:
+            linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+        background-size: 7mm 7mm;
+    }
+    header svg.chart { position: absolute; right: 0; bottom: 0; width: 95mm; height: 32mm; }
+    header > * { position: relative; }
+    .logo {
+        display: inline-grid; place-items: center;
+        width: 10mm; height: 10mm; border-radius: 2.6mm;
+        background: linear-gradient(135deg, #22d3a6, var(--accent-2));
+        color: #04110d; font-weight: 800; font-size: 10pt;
+        margin-bottom: 3.5mm;
+    }
+    h1 { font-size: 28pt; font-weight: 800; letter-spacing: -0.035em; line-height: 1; }
+    h1 span {
+        background: linear-gradient(90deg, #22d3a6, var(--accent-2));
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .role { font-family: var(--mono); color: #22d3a6; font-size: 10pt; margin-top: 3mm; }
+    .contacts { display: flex; gap: 6mm; flex-wrap: wrap; margin-top: 5mm; font-size: 8.4pt; color: #aab3c5; }
+    .contacts span { display: inline-flex; align-items: center; gap: 1.6mm; }
+    .contacts svg { width: 3.4mm; height: 3.4mm; color: #22d3a6; }
+
+    /* Corpo */
+    .body { display: grid; grid-template-columns: 66mm 1fr; }
+    aside { background: #f6f8fb; border-right: 1px solid var(--line); padding: 7.5mm 7mm 7mm 13mm; }
+    main { padding: 7.5mm 14mm 7mm 9mm; }
+
+    h2 {
+        font-size: 8pt; text-transform: uppercase; letter-spacing: .14em;
+        color: var(--ink); font-weight: 700;
+        display: flex; align-items: center; gap: 2.5mm;
+        margin-bottom: 3.5mm;
+    }
+    h2::before { content: ""; width: 4mm; height: 2px; background: var(--accent); border-radius: 2px; }
+    section + section { margin-top: 5.5mm; }
+
+    .summary { font-size: 9.2pt; color: var(--text); }
+    .summary strong { color: var(--ink); }
+
+    .highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin-top: 4.5mm; }
+    .hl { border: 1px solid var(--line); border-radius: 2.5mm; padding: 2.8mm 3mm; }
+    .hl b { display: block; font-size: 15pt; font-weight: 800; color: var(--ink); letter-spacing: -0.03em; line-height: 1.1; }
+    .hl b i { font-style: normal; color: var(--accent); }
+    .hl span { font-size: 7.4pt; color: var(--muted); }
+
+    /* Experiência */
+    .job { position: relative; padding-left: 5mm; padding-bottom: 3.4mm; }
+    .job::before {
+        content: ""; position: absolute; left: 0; top: 1.4mm; width: 2.2mm; height: 2.2mm;
+        border-radius: 50%; border: 1.6px solid var(--accent); background: #fff;
+    }
+    .job::after {
+        content: ""; position: absolute; left: 1.05mm; top: 4.2mm; bottom: 0; width: 1px; background: var(--line);
+    }
+    .job:last-child::after { display: none; }
+    .job-top { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
+    .job h3 { font-size: 10pt; color: var(--ink); font-weight: 700; }
+    .date { font-family: var(--mono); font-size: 7.4pt; color: var(--muted); white-space: nowrap; }
+    .company { color: var(--accent); font-weight: 600; font-size: 8.8pt; margin-bottom: 1.4mm; }
+    .job ul { list-style: none; }
+    .job li { position: relative; padding-left: 3.4mm; margin-bottom: .6mm; }
+    .job li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); font-size: 7pt; top: .3mm; }
+
+    /* Lateral */
+    .skill-group + .skill-group { margin-top: 2.8mm; }
+    .skill-group h4 { font-size: 8.2pt; color: var(--ink); font-weight: 600; margin-bottom: 1.6mm; }
+    .chips { display: flex; flex-wrap: wrap; gap: 1.4mm; }
+    .chips span {
+        font-family: var(--mono); font-size: 7pt;
+        padding: .7mm 2mm; border-radius: 1.4mm;
+        background: #fff; border: 1px solid var(--line); color: var(--text);
+    }
+    .chips.accent span { background: rgba(18,179,138,.08); border-color: rgba(18,179,138,.25); color: #0b7a5e; }
+
+    .edu + .edu { margin-top: 2.2mm; }
+    .edu .yr { font-family: var(--mono); font-size: 7pt; color: var(--accent); }
+    .edu h4 { font-size: 8.4pt; color: var(--ink); font-weight: 600; line-height: 1.3; }
+    .edu p { font-size: 7.8pt; color: var(--muted); }
+
+    .cert { padding-left: 3.4mm; position: relative; margin-bottom: 1.2mm; }
+    .cert::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="page">
+    <header>
+        <svg class="chart" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+                <linearGradient id="l" x1="0" x2="1"><stop offset="0" stop-color="#3b82f6" stop-opacity="0"/><stop offset=".5" stop-color="#3b82f6" stop-opacity=".7"/><stop offset="1" stop-color="#22d3a6"/></linearGradient>
+                <linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3a6" stop-opacity=".22"/><stop offset="1" stop-color="#22d3a6" stop-opacity="0"/></linearGradient>
+            </defs>
+            <path d="M0 80 L15 74 L28 78 L42 66 L55 70 L70 58 L84 62 L98 50 L112 56 L126 44 L140 48 L155 40 L170 46 L184 34 L198 38 L212 28 L226 32 L240 22 L254 26 L268 16 L282 20 L296 10 L296 100 L0 100Z" fill="url(#a)"/>
+            <path d="M0 80 L15 74 L28 78 L42 66 L55 70 L70 58 L84 62 L98 50 L112 56 L126 44 L140 48 L155 40 L170 46 L184 34 L198 38 L212 28 L226 32 L240 22 L254 26 L268 16 L282 20 L296 10" fill="none" stroke="url(#l)" stroke-width="2"/>
+            <circle cx="296" cy="10" r="3" fill="#22d3a6"/>
+        </svg>
+        <div class="logo">DV</div>
+        <h1>Diego <span>Vaz</span></h1>
+        <p class="role">Coordenador de Dados · Economista · Desenvolvedor</p>
+        <div class="contacts">
+            <span><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>Rio de Janeiro, Brasil</span>
+            <span><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 6h18v12H3zM3 6l9 7 9-7"/></svg>martins13@hotmail.com</span>
+            <span><svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 3h4v4H4zM4 9h4v12H4zM10 9h4v1.8c.6-1 1.9-2 3.8-2C21 8.8 22 11 22 14v7h-4v-6.2c0-1.6-.4-2.8-2-2.8s-2.2 1.2-2.2 2.8V21H10z"/></svg>linkedin.com/in/diegomartinsvaz</span>
+        </div>
+    </header>
+
+    <div class="body">
+        <aside>
+            <section>
+                <h2>Competências</h2>
+                <div class="skill-group">
+                    <h4>Dados & BI</h4>
+                    <div class="chips accent"><span>SQL</span><span>BigQuery</span><span>Metabase</span><span>Power BI</span><span>MicroStrategy</span><span>Data Studio</span></div>
+                </div>
+                <div class="skill-group">
+                    <h4>Mercado Financeiro</h4>
+                    <div class="chips"><span>Renda Fixa</span><span>Precificação</span><span>VaR</span><span>Análise de Fundos</span><span>Selic</span></div>
+                </div>
+                <div class="skill-group">
+                    <h4>Desenvolvimento</h4>
+                    <div class="chips"><span>JavaScript</span><span>React.js</span><span>VBA</span><span>Git & GitHub</span></div>
+                </div>
+                <div class="skill-group">
+                    <h4>Sistemas</h4>
+                    <div class="chips"><span>Economática</span><span>Quantum</span><span>Google Colab</span></div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Formação</h2>
+                <div class="edu"><span class="yr">2024 — 2025</span><h4>Pós-Graduação em Engenharia de Software</h4><p>PUC-Rio</p></div>
+                <div class="edu"><span class="yr">2023</span><h4>MIT em Desenvolvimento Full Stack</h4><p>Instituto Infnet</p></div>
+                <div class="edu"><span class="yr">2021 — 2023</span><h4>MBA em Ciência de Dados</h4><p>Universidade Federal Fluminense</p></div>
+                <div class="edu"><span class="yr">2018 — 2021</span><h4>Sistemas de Computação</h4><p>Universidade Federal Fluminense</p></div>
+                <div class="edu"><span class="yr">2007 — 2011</span><h4>Bacharelado em Economia</h4><p>UERJ</p></div>
+            </section>
+
+            <section>
+                <h2>Certificações</h2>
+                <p class="cert">SQL para Análise de Dados</p>
+                <p class="cert">Git & GitHub — The Practical Guide</p>
+            </section>
+        </aside>
+
+        <main>
+            <section>
+                <h2>Resumo</h2>
+                <p class="summary">
+                    <strong>Economista pela UERJ e programador pela UFF</strong>, com <strong>13 anos de experiência
+                    no mercado financeiro</strong>. Trajetória que vai da análise de fundos de investimento e risco de
+                    mercado à gestão de bancos de dados, automação de relatórios e desenvolvimento de ferramentas de
+                    precificação de renda fixa.
+                </p>
+                <div class="highlights">
+                    <div class="hl"><b>13<i>+</i></b><span>anos de mercado</span></div>
+                    <div class="hl"><b>4</b><span>instituições do setor</span></div>
+                    <div class="hl"><b>5</b><span>formações acadêmicas</span></div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Experiência</h2>
+
+                <div class="job">
+                    <div class="job-top"><h3>Coordenador de Dados</h3><span class="date">jul 2022 — atual</span></div>
+                    <p class="company">Icatu Vanguarda</p>
+                    <ul>
+                        <li>Gestão de banco de dados para análises, estudos de caso e apresentações</li>
+                        <li>Automatização de relatórios e processos internos</li>
+                        <li>Estudos e acompanhamento de mercado</li>
+                        <li>Análise de dados para suporte às decisões de investimento</li>
+                        <li>Desenvolvimento de calculadora para precificação de ativos de renda fixa</li>
+                    </ul>
+                </div>
+
+                <div class="job">
+                    <div class="job-top"><h3>Risk Analyst</h3><span class="date">fev 2022 — jul 2022</span></div>
+                    <p class="company">CloudWalk, Inc.</p>
+                    <ul>
+                        <li>Fluxo de monitoramento com foco em KPIs, automação, processos e satisfação do cliente</li>
+                        <li>Novos controles e regras de negócio junto a analistas e engenheiros</li>
+                        <li>Uso diário de BigQuery, Google Colab, Metabase e Google Data Studio</li>
+                    </ul>
+                </div>
+
+                <div class="job">
+                    <div class="job-top"><h3>Analista de Negócios e Relacionamento — Selic</h3><span class="date">mar 2021 — fev 2022</span></div>
+                    <p class="company">ANBIMA</p>
+                    <ul>
+                        <li>Administração do Selic (abertura, fechamento, comandos) e monitoramento</li>
+                        <li>Cadastro de índices e títulos; testes de homologação de sistemas</li>
+                        <li>Atendimento a participantes e participação na gestão e solução de incidentes</li>
+                        <li>Acompanhamento da evolução do Selic, com implantação de novos projetos</li>
+                        <li>Relatórios e resenhas diárias, mensais e anuais com VBA e MicroStrategy</li>
+                    </ul>
+                </div>
+
+                <div class="job">
+                    <div class="job-top"><h3>Analista de Investimentos</h3><span class="date">abr 2012 — mar 2021</span></div>
+                    <p class="company">Prevhab</p>
+                    <ul>
+                        <li>Seleção de fundos por indicadores quantitativos, qualitativos e estratégia</li>
+                        <li>Acompanhamento de desempenho e contato com gestores (Economática, Quantum)</li>
+                        <li>Controle de risco de mercado (VaR) com relatórios em VBA e Power BI</li>
+                        <li>Controle contábil dos fundos e enquadramento legal (Resolução CMN 4.661)</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+</body>
+</html>
