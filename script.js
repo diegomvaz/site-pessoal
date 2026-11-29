@@ -49,8 +49,8 @@ const roles = [
     "Coordenador de Dados",
     "Economista (UERJ)",
     "Desenvolvedor Full Stack",
+    "Python · Azure · IA",
     "Analista de Mercado Financeiro",
-    "SELECT insight FROM dados;",
 ];
 const typed = $("#typed");
 let ri = 0, ci = 0, deleting = false;
@@ -72,9 +72,9 @@ if (reduceMotion) typed.textContent = roles[0]; else typeLoop();
 
 // ===== Ticker de competências (estilo cotação) =====
 const tickerItems = [
-    ["SQL", "13a"], ["PYTHON", "dados"], ["JS", "react"], ["VBA", "automação"], ["VaR", "risco"],
-    ["BIGQUERY", "cloud"], ["METABASE", "bi"], ["POWER BI", "dashboards"], ["RENDA FIXA", "precificação"],
-    ["FUNDOS", "análise"], ["SELIC", "infra"], ["GIT", "versionamento"],
+    ["PYTHON", "fastapi"], ["AZURE", "cloud"], ["IA", "automação"], ["DOCKER", "containers"],
+    ["CI/CD", "deploy"], ["SQL", "dados"], ["LINUX", "infra"], ["RENDA FIXA", "precificação"],
+    ["RISCO", "VaR"], ["REACT", "front-end"],
 ];
 const tickerHTML = tickerItems.map(([k, v]) => `<span class="ticker-item"><b>${k}</b><span class="up">▲ ${v}</span></span>`).join("");
 $("#tickerTrack").innerHTML = tickerHTML + tickerHTML;
