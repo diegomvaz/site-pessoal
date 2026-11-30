@@ -6,6 +6,23 @@ const fmt = (n, d = 2) => n.toLocaleString("pt-BR", { minimumFractionDigits: d, 
 
 $("#year").textContent = new Date().getFullYear();
 
+// ===== Tema claro / escuro =====
+const themeBtn = $("#themeToggle");
+const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+function applyThemeLabel() {
+    const dark = document.documentElement.dataset.theme !== "light";
+    themeBtn.setAttribute("aria-label", dark ? "Ativar modo claro" : "Ativar modo escuro");
+    themeBtn.title = dark ? "Modo claro" : "Modo escuro";
+}
+themeBtn.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    applyThemeLabel();
+    window.dispatchEvent(new Event("themechange"));
+});
+applyThemeLabel();
+
 // ===== Nav: scroll, progresso, seção ativa, menu mobile =====
 const nav = $("#nav");
 const progress = $("#progress");
@@ -260,8 +277,9 @@ document.addEventListener("pointermove", (e) => {
 
         // grade e eixos
         ctx.font = "10px JetBrains Mono, monospace";
-        ctx.fillStyle = "#5d6680";
-        ctx.strokeStyle = "rgba(255,255,255,.06)";
+        const cMuted = cssVar("--muted"), cBorder = cssVar("--border"), cAccent = cssVar("--accent"), cText = cssVar("--text");
+        ctx.fillStyle = cMuted;
+        ctx.strokeStyle = cBorder;
         ctx.lineWidth = 1;
         for (let i = 0; i <= 4; i++) {
             const p = pMin + ((pMax - pMin) * i) / 4;
@@ -284,7 +302,7 @@ document.addEventListener("pointermove", (e) => {
         // curva
         ctx.beginPath();
         pts.forEach(([r, p], i) => (i ? ctx.lineTo(X(r), Y(p)) : ctx.moveTo(X(r), Y(p))));
-        ctx.strokeStyle = "#22d3a6";
+        ctx.strokeStyle = cAccent;
         ctx.lineWidth = 2;
         ctx.stroke();
         ctx.lineTo(X(yMax), H - pad.b); ctx.lineTo(X(yMin), H - pad.b); ctx.closePath();
@@ -294,15 +312,16 @@ document.addEventListener("pointermove", (e) => {
 
         // ponto atual
         const cx = X(y), cy = Y(price(y, c, n));
-        ctx.strokeStyle = "rgba(255,255,255,.25)";
+        ctx.strokeStyle = cMuted;
         ctx.setLineDash([2, 3]);
         ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, H - pad.b); ctx.stroke();
         ctx.setLineDash([]);
         ctx.beginPath(); ctx.arc(cx, cy, 9, 0, Math.PI * 2); ctx.fillStyle = "rgba(34,211,166,.2)"; ctx.fill();
-        ctx.beginPath(); ctx.arc(cx, cy, 4.5, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill();
+        ctx.beginPath(); ctx.arc(cx, cy, 4.5, 0, Math.PI * 2); ctx.fillStyle = cText; ctx.fill();
     }
 
     [iYield, iCoupon, iYears].forEach((el) => el.addEventListener("input", update));
     window.addEventListener("resize", update);
+    window.addEventListener("themechange", update);
     update();
 })();
