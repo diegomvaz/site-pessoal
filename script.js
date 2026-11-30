@@ -2,13 +2,11 @@
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const fmt = (n, d = 2) => n.toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
 
 $("#year").textContent = new Date().getFullYear();
 
 // ===== Tema claro / escuro =====
 const themeBtn = $("#themeToggle");
-const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 function applyThemeLabel() {
     const dark = document.documentElement.dataset.theme !== "light";
     themeBtn.setAttribute("aria-label", dark ? "Ativar modo claro" : "Ativar modo escuro");
@@ -208,120 +206,4 @@ document.addEventListener("pointermove", (e) => {
     resize();
     window.addEventListener("resize", resize);
     if (reduceMotion) draw(); else requestAnimationFrame(loop);
-})();
-
-// ===== RendaFixa Lab: precificação de título prefixado com cupom =====
-(function bondLab() {
-    const iYield = $("#iYield"), iCoupon = $("#iCoupon"), iYears = $("#iYears");
-    const canvas = $("#bondChart");
-    const ctx = canvas.getContext("2d");
-    const FACE = 1000;
-
-    function price(y, c, n) {
-        let pv = 0;
-        for (let t = 1; t <= n; t++) pv += (c * FACE) / Math.pow(1 + y, t);
-        return pv + FACE / Math.pow(1 + y, n);
-    }
-    function macaulay(y, c, n) {
-        let w = 0;
-        for (let t = 1; t <= n; t++) {
-            const cf = c * FACE + (t === n ? FACE : 0);
-            w += (t * cf) / Math.pow(1 + y, t);
-        }
-        return w / price(y, c, n);
-    }
-
-    // animação suave do PU exibido
-    let shownPU = null;
-
-    function update() {
-        const y = +iYield.value / 100, c = +iCoupon.value / 100, n = +iYears.value;
-        $("#oYield").textContent = fmt(y * 100) + "%";
-        $("#oCoupon").textContent = fmt(c * 100) + "%";
-        $("#oYears").textContent = n + (n === 1 ? " ano" : " anos");
-
-        const pu = price(y, c, n);
-        const mac = macaulay(y, c, n);
-        animatePU(pu);
-        $("#rMac").textContent = fmt(mac) + " a";
-        $("#rMod").textContent = fmt(mac / (1 + y));
-        drawChart(y, c, n);
-    }
-
-    function animatePU(target) {
-        const from = shownPU ?? target;
-        const start = performance.now();
-        (function step(now) {
-            const p = Math.min((now - start) / 300, 1);
-            shownPU = from + (target - from) * p;
-            $("#rPU").textContent = fmt(shownPU);
-            if (p < 1) requestAnimationFrame(step);
-        })(start);
-    }
-
-    function drawChart(y, c, n) {
-        const dpr = window.devicePixelRatio || 1;
-        const W = canvas.clientWidth, H = canvas.clientHeight;
-        canvas.width = W * dpr; canvas.height = H * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, W, H);
-
-        const pad = { l: 44, r: 12, t: 12, b: 26 };
-        const yMin = 0.01, yMax = 0.25;
-        const pts = [];
-        for (let r = yMin; r <= yMax + 1e-9; r += 0.0025) pts.push([r, price(r, c, n)]);
-        const pMax = Math.max(...pts.map((p) => p[1]));
-        const pMin = Math.min(...pts.map((p) => p[1]));
-        const X = (r) => pad.l + ((r - yMin) / (yMax - yMin)) * (W - pad.l - pad.r);
-        const Y = (p) => pad.t + (1 - (p - pMin) / (pMax - pMin || 1)) * (H - pad.t - pad.b);
-
-        // grade e eixos
-        ctx.font = "10px JetBrains Mono, monospace";
-        const cMuted = cssVar("--muted"), cBorder = cssVar("--border"), cAccent = cssVar("--accent"), cText = cssVar("--text");
-        ctx.fillStyle = cMuted;
-        ctx.strokeStyle = cBorder;
-        ctx.lineWidth = 1;
-        for (let i = 0; i <= 4; i++) {
-            const p = pMin + ((pMax - pMin) * i) / 4;
-            const yy = Y(p);
-            ctx.beginPath(); ctx.moveTo(pad.l, yy); ctx.lineTo(W - pad.r, yy); ctx.stroke();
-            ctx.textAlign = "right";
-            ctx.fillText(Math.round(p), pad.l - 6, yy + 3);
-        }
-        ctx.textAlign = "center";
-        [0.05, 0.10, 0.15, 0.20, 0.25].forEach((r) => ctx.fillText(Math.round(r * 100) + "%", X(r), H - 8));
-
-        // linha do par (PU = 1000)
-        if (FACE > pMin && FACE < pMax) {
-            ctx.setLineDash([4, 4]);
-            ctx.strokeStyle = "rgba(59,130,246,.5)";
-            ctx.beginPath(); ctx.moveTo(pad.l, Y(FACE)); ctx.lineTo(W - pad.r, Y(FACE)); ctx.stroke();
-            ctx.setLineDash([]);
-        }
-
-        // curva
-        ctx.beginPath();
-        pts.forEach(([r, p], i) => (i ? ctx.lineTo(X(r), Y(p)) : ctx.moveTo(X(r), Y(p))));
-        ctx.strokeStyle = cAccent;
-        ctx.lineWidth = 2;
-        ctx.stroke();
-        ctx.lineTo(X(yMax), H - pad.b); ctx.lineTo(X(yMin), H - pad.b); ctx.closePath();
-        const g = ctx.createLinearGradient(0, pad.t, 0, H - pad.b);
-        g.addColorStop(0, "rgba(34,211,166,.18)"); g.addColorStop(1, "rgba(34,211,166,0)");
-        ctx.fillStyle = g; ctx.fill();
-
-        // ponto atual
-        const cx = X(y), cy = Y(price(y, c, n));
-        ctx.strokeStyle = cMuted;
-        ctx.setLineDash([2, 3]);
-        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, H - pad.b); ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.beginPath(); ctx.arc(cx, cy, 9, 0, Math.PI * 2); ctx.fillStyle = "rgba(34,211,166,.2)"; ctx.fill();
-        ctx.beginPath(); ctx.arc(cx, cy, 4.5, 0, Math.PI * 2); ctx.fillStyle = cText; ctx.fill();
-    }
-
-    [iYield, iCoupon, iYears].forEach((el) => el.addEventListener("input", update));
-    window.addEventListener("resize", update);
-    window.addEventListener("themechange", update);
-    update();
 })();

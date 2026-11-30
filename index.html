@@ -253,44 +253,59 @@
 
             <article class="project card reveal">
                 <div class="project-info">
-                    <span class="badge mono">Projeto ilustrativo</span>
-                    <h3>RendaFixa Lab</h3>
+                    <span class="badge mono">● No ar</span>
+                    <h3>Catálogo da Coleção AG Badolato</h3>
                     <p>
-                        Uma calculadora interativa de precificação de títulos prefixados com cupom. Mova os
-                        controles e veja em tempo real o <strong>preço unitário (PU)</strong>, a
-                        <strong>duration</strong> e a curva preço × taxa — mostrando visualmente a convexidade
-                        do título.
+                        Um catálogo dos carros antigos da coleção de Alexandre Badolato, montado a partir dos
+                        vlogs do canal <strong>AG Badolato</strong> no YouTube. Os vídeos são baixados e
+                        transcritos localmente, e o <strong>Claude</strong> identifica os carros citados e cada
+                        atualização (restauração, manutenção, mudança de galpão). Tudo passa por revisão antes
+                        de entrar no catálogo público, com link para o momento exato do vídeo.
                     </p>
                     <ul class="project-features">
-                        <li>Cálculo de PU, duration de Macaulay e duration modificada</li>
-                        <li>Gráfico preço × taxa renderizado em canvas</li>
-                        <li>Sem dependências — JavaScript puro</li>
+                        <li>Transcrição local com faster-whisper na GPU (CUDA)</li>
+                        <li>Extração de carros e eventos com a API do Claude e fila de revisão humana</li>
+                        <li>Ficha de cada carro com linha do tempo, galpões e pessoas</li>
+                        <li>Admin local (FastAPI + HTMX) e app público (React) usando o mesmo PostgreSQL</li>
+                        <li>Deploy na VPS com Docker Compose e Coolify, com backup diário</li>
                     </ul>
-                    <div class="tags"><span>JavaScript</span><span>Canvas</span><span>Renda Fixa</span></div>
+                    <div class="tags"><span>Python</span><span>FastAPI</span><span>React</span><span>TypeScript</span><span>PostgreSQL</span><span>Whisper</span><span>Claude API</span><span>Docker</span></div>
+                    <div class="project-links">
+                        <a class="btn btn-primary" href="https://agbadolato.diegovaz.tech" target="_blank" rel="noopener">Ver o site ↗</a>
+                        <a class="btn btn-ghost" href="https://github.com/diegomvaz/agbadolato" target="_blank" rel="noopener">Código no GitHub ↗</a>
+                    </div>
                 </div>
 
                 <div class="project-demo">
                     <div class="demo-window">
-                        <div class="demo-bar"><i></i><i></i><i></i><span class="mono">rendafixa-lab</span></div>
+                        <div class="demo-bar"><i></i><i></i><i></i><span class="mono">agbadolato.diegovaz.tech</span></div>
                         <div class="demo-body">
-                            <div class="controls">
-                                <label>Taxa (a.a.) <output class="mono" id="oYield">12,00%</output>
-                                    <input type="range" id="iYield" min="1" max="25" step="0.25" value="12">
-                                </label>
-                                <label>Cupom (a.a.) <output class="mono" id="oCoupon">10,00%</output>
-                                    <input type="range" id="iCoupon" min="0" max="20" step="0.5" value="10">
-                                </label>
-                                <label>Prazo <output class="mono" id="oYears">5 anos</output>
-                                    <input type="range" id="iYears" min="1" max="30" step="1" value="5">
-                                </label>
-                            </div>
                             <div class="results">
-                                <div><span>PU</span><strong class="mono" id="rPU">—</strong></div>
-                                <div><span>Duration Mac.</span><strong class="mono" id="rMac">—</strong></div>
-                                <div><span>Duration Mod.</span><strong class="mono" id="rMod">—</strong></div>
+                                <div><span>Carros</span><strong class="mono" data-count="184">184</strong></div>
+                                <div><span>Atualizações</span><strong class="mono" data-count="834">834</strong></div>
+                                <div><span>Vídeos</span><strong class="mono" data-count="57">57</strong></div>
                             </div>
-                            <canvas id="bondChart" height="200"></canvas>
-                            <p class="demo-note">Valor de face 1.000 · cupom anual · base anual. Fins demonstrativos.</p>
+
+                            <p class="demo-label mono">// pipeline</p>
+                            <ol class="pipeline mono">
+                                <li><b>YouTube</b><span>sincroniza o canal</span></li>
+                                <li><b>yt-dlp + ffmpeg</b><span>baixa e extrai áudio</span></li>
+                                <li><b>Whisper</b><span>transcreve com timestamps</span></li>
+                                <li><b>Claude</b><span>extrai carros e eventos</span></li>
+                                <li><b>Revisão</b><span>aprovar, editar, mesclar</span></li>
+                                <li><b>Catálogo</b><span>site público</span></li>
+                            </ol>
+
+                            <p class="demo-label mono">// última atualização</p>
+                            <a class="event" href="https://www.youtube.com/watch?v=Cq5_-4xT7gw&amp;t=1261s" target="_blank" rel="noopener">
+                                <img src="https://agbadolato.diegovaz.tech/api/cars/15/photo" alt="Dodge Dart Coupé 1971" loading="lazy" onerror="this.remove()">
+                                <div>
+                                    <span class="event-meta mono">29/10/2026 · Restauração · 21:01</span>
+                                    <strong>Dodge Dart Coupé 1971 “Dona Irene”</strong>
+                                    <p>Chicão fez os reparos e preparou o cofre do motor para pintura.</p>
+                                </div>
+                            </a>
+                            <p class="demo-note">Números do catálogo em novembro de 2026.</p>
                         </div>
                     </div>
                 </div>
