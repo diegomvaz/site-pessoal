@@ -15,7 +15,7 @@
         (function () {
             var t = null;
             try { t = localStorage.getItem("theme"); } catch (e) {}
-            if (!t) t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+            if (!t) t = "light";
             document.documentElement.dataset.theme = t;
         })();
     </script>
@@ -306,6 +306,58 @@
                                 </div>
                             </a>
                             <p class="demo-note">Números do catálogo em novembro de 2026.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project project-alt card reveal">
+                <div class="project-info">
+                    <span class="badge mono">● No ar</span>
+                    <h3>Finanças Pessoais com Open Finance</h3>
+                    <p>
+                        Um app web que reúne as contas de todos os bancos num lugar só, usando o
+                        <strong>Open Finance</strong> através da <strong>Pluggy</strong>. As transações são
+                        sincronizadas automaticamente, categorizadas por regras próprias e somadas sem dupla
+                        contagem: pagamento de fatura, transferências entre contas e investimentos ficam fora
+                        de receitas e despesas.
+                    </p>
+                    <ul class="project-features">
+                        <li>Visões mensal e acumulada, com evolução de 12 meses e despesas por categoria</li>
+                        <li>Patrimônio com a composição por aplicação e gastos extraordinários separados</li>
+                        <li>Conferência da fatura do cartão em OFX e extrato diário com alertas do que não fecha</li>
+                        <li>Instalável no celular (PWA), com troca de aba arrastando para os lados</li>
+                        <li>Demonstração pública com dados fictícios; a conta real roda só na rede Tailscale</li>
+                    </ul>
+                    <div class="tags"><span>Python</span><span>Flask</span><span>SQLite</span><span>React</span><span>Tailwind</span><span>Recharts</span><span>Open Finance</span><span>Docker</span><span>Tailscale</span></div>
+                    <div class="project-links">
+                        <a class="btn btn-primary" href="https://financas.diegovaz.tech" target="_blank" rel="noopener">Ver a demonstração ↗</a>
+                        <a class="btn btn-ghost" href="https://github.com/diegomvaz/financas_pessoais" target="_blank" rel="noopener">Código no GitHub ↗</a>
+                    </div>
+                </div>
+
+                <div class="project-demo">
+                    <div class="demo-window">
+                        <div class="demo-bar"><i></i><i></i><i></i><span class="mono">financas.diegovaz.tech</span></div>
+                        <div class="demo-body">
+                            <p class="demo-label mono">// fluxo dos dados</p>
+                            <ol class="pipeline mono">
+                                <li><b>Bancos</b><span>contas e cartões</span></li>
+                                <li><b>Pluggy</b><span>API do Open Finance</span></li>
+                                <li><b>Sync</b><span>a cada 6 horas</span></li>
+                                <li><b>Regras</b><span>categorias e transferências</span></li>
+                                <li><b>Conferência</b><span>fatura OFX e saldos</span></li>
+                                <li><b>Painel</b><span>web e celular</span></li>
+                            </ol>
+
+                            <p class="demo-label mono">// telas</p>
+                            <div class="views">
+                                <div><b>Mensal</b><span>receitas, despesas e resultado do mês</span></div>
+                                <div><b>Acumulado</b><span>um ano, 12 meses ou período livre</span></div>
+                                <div><b>Patrimônio</b><span>investimentos + contas</span></div>
+                                <div><b>Validação</b><span>lançamento a lançamento</span></div>
+                            </div>
+                            <p class="demo-note">Sem cadastro nem login: a demonstração é somente leitura.</p>
                         </div>
                     </div>
                 </div>
