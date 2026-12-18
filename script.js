@@ -126,6 +126,43 @@ const counterObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.6 });
 $$("[data-count]").forEach((el) => counterObserver.observe(el));
 
+// ===== Mini painel do projeto Finanças (valores fictícios) =====
+(function finPanel() {
+    const chart = $("#finChart");
+    const cats = $("#finCats");
+    if (!chart || !cats) return;
+    const brl = (v) => "R$ " + v.toLocaleString("pt-BR");
+
+    const months = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+    const expenses = [6820, 7150, 6480, 7930, 7210, 6890, 8640, 7020, 6750, 7380, 7090, 9120];
+    const scale = 10000;
+    const avg = Math.round(expenses.reduce((a, b) => a + b, 0) / expenses.length);
+
+    chart.setAttribute("aria-label", `Despesas mensais fictícias de jan a dez, média de ${brl(avg)}, dezembro em ${brl(expenses[11])}`);
+    chart.innerHTML =
+        expenses.map((v, i) => `<div class="fin-bar${i === 11 ? " last" : ""}" data-tip="${months[i]} · ${brl(v)}">` +
+            `<i style="--h:${(v / scale) * 100}%;--d:${i * 40}ms"></i>` +
+            `${i % 2 ? `<small>${months[i]}</small>` : ""}</div>`).join("") +
+        `<div class="fin-avg" style="bottom:calc(18px + (100% - 18px) * ${avg / scale})"><span>média ${brl(avg)}</span></div>` +
+        `<div class="fin-tip"></div>`;
+
+    const tip = $(".fin-tip", chart);
+    $$(".fin-bar", chart).forEach((bar) => {
+        bar.addEventListener("pointerenter", () => {
+            tip.textContent = bar.dataset.tip;
+            tip.style.left = bar.offsetLeft + bar.offsetWidth / 2 + "px";
+            tip.classList.add("show");
+        });
+        bar.addEventListener("pointerleave", () => tip.classList.remove("show"));
+    });
+
+    const categories = [["Moradia", 2850], ["Mercado", 1640], ["Presentes", 1380], ["Restaurantes", 1120], ["Transporte", 860], ["Outros", 1270]];
+    const top = Math.max(...categories.map((c) => c[1]));
+    cats.innerHTML = categories.map(([name, v], i) =>
+        `<div class="fin-cat"><span>${name}</span><div class="track"><div class="fill" style="--w:${(v / top) * 100}%;--d:${300 + i * 60}ms"></div></div><b>${brl(v)}</b></div>`
+    ).join("");
+})();
+
 // ===== Brilho que segue o mouse nos cards =====
 document.addEventListener("pointermove", (e) => {
     const card = e.target.closest(".card");

@@ -340,24 +340,21 @@
                     <div class="demo-window">
                         <div class="demo-bar"><i></i><i></i><i></i><span class="mono">financas.diegovaz.tech</span></div>
                         <div class="demo-body">
-                            <p class="demo-label mono">// fluxo dos dados</p>
-                            <ol class="pipeline mono">
-                                <li><b>Bancos</b><span>contas e cartões</span></li>
-                                <li><b>Pluggy</b><span>API do Open Finance</span></li>
-                                <li><b>Sync</b><span>a cada 6 horas</span></li>
-                                <li><b>Regras</b><span>categorias e transferências</span></li>
-                                <li><b>Conferência</b><span>fatura OFX e saldos</span></li>
-                                <li><b>Painel</b><span>web e celular</span></li>
-                            </ol>
+                            <div class="fin-tabs mono" aria-hidden="true"><span class="on">Mensal</span><span>Acumulado</span><span>Patrimônio</span><span>Validação</span></div>
 
-                            <p class="demo-label mono">// telas</p>
-                            <div class="views">
-                                <div><b>Mensal</b><span>receitas, despesas e resultado do mês</span></div>
-                                <div><b>Acumulado</b><span>um ano, 12 meses ou período livre</span></div>
-                                <div><b>Patrimônio</b><span>investimentos + contas</span></div>
-                                <div><b>Validação</b><span>lançamento a lançamento</span></div>
+                            <div class="results fin-results">
+                                <div><span>Receitas</span><strong class="mono">R$ 12,4 mil</strong></div>
+                                <div><span>Despesas</span><strong class="mono">R$ 9,1 mil</strong></div>
+                                <div><span>Resultado</span><strong class="mono pos">+R$ 3,3 mil</strong></div>
                             </div>
-                            <p class="demo-note">Sem cadastro nem login: a demonstração é somente leitura.</p>
+
+                            <p class="demo-label mono">// despesas · últimos 12 meses</p>
+                            <div class="fin-chart" id="finChart" role="img"></div>
+
+                            <p class="demo-label mono">// despesas por categoria · dez</p>
+                            <div class="fin-cats" id="finCats"></div>
+
+                            <p class="demo-note">Valores fictícios, só para ilustrar o painel.</p>
                         </div>
                     </div>
                 </div>
